@@ -1,0 +1,77 @@
+﻿@model Library_Management_System.Models.Staff
+
+@{
+    ViewBag.Title = "StaffEdit";
+}
+
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-7">
+
+            <div class="card shadow-lg p-4 rounded-4">
+                <h2 class="text-center text-primary mb-4">Edit Staff</h2>
+
+                @using (Html.BeginForm())
+                {
+                    @Html.AntiForgeryToken()
+
+                    @Html.ValidationSummary(true, "", new { @class = "alert alert-danger" })
+                    @Html.HiddenFor(model => model.StaffId)
+
+                    <div class="form-group row mb-3">
+                        @Html.LabelFor(model => model.Dept, new { @class = "col-md-4 col-form-label fw-bold text-nowrap" })
+                        <div class="col-md-8">
+                            @Html.DropDownListFor(model => model.Dept,
+                                new SelectList(new[] { "CS", "BCA", "ECE", "Chemistry", "Physics", "Mathematics", "Zoology", "Botany" }),
+                                "Select Department",
+                                new { @class = "form-select" })
+                        </div>
+                    </div>
+                    <div class="form-group row mb-3">
+                        @Html.LabelFor(model => model.StaffName, new { @class = "col-md-4 col-form-label fw-bold text-nowrap" })
+                        <div class="col-md-8">
+                            @Html.EditorFor(model => model.StaffName,
+                                new { htmlAttributes = new { @class = "form-control" } })
+                        </div>
+                    </div>
+
+                    <div class="form-group row mb-3">
+                        @Html.LabelFor(model => model.Address, new { @class = "col-md-4 col-form-label fw-bold text-nowrap" })
+                        <div class="col-md-8">
+                            @Html.EditorFor(model => model.Address,
+                                new { htmlAttributes = new { @class = "form-control" } })
+                        </div>
+                    </div>
+                    <div class="form-group row mb-3">
+                        @Html.LabelFor(model => model.Contact, new { @class = "col-md-4 col-form-label fw-bold text-nowrap" })
+                        <div class="col-md-8">
+                            @Html.EditorFor(model => model.Contact,
+                                new { htmlAttributes = new { @class = "form-control", placeholder = "Enter Contact Number" } })
+                        </div>
+                    </div>
+                    <div class="form-group row mb-3">
+                        @Html.LabelFor(model => model.Email, new { @class = "col-md-4 col-form-label fw-bold text-nowrap" })
+                        <div class="col-md-8">
+                            @Html.EditorFor(model => model.Email,
+                                new { htmlAttributes = new { @class = "form-control" } })
+                        </div>
+                    </div>
+                    @*<div class="form-group row mb-3">
+                        @Html.LabelFor(model => model.Password, new { @class = "col-md-4 col-form-label fw-bold text-nowrap" })
+                        <div class="col-md-8">
+                            @Html.PasswordFor(model => model.Password,
+                                new { @class = "form-control" })
+                        </div>
+                    </div>*@
+                    <div class="text-center mt-4">
+                        <input type="submit" value="Save" class="btn btn-success px-4 me-2" />
+                        @Html.ActionLink("Back", "Staff", null, new { @class = "btn btn-secondary px-4" })
+                    </div>
+                }
+            </div>
+
+        </div>
+    </div>
+</div>
+

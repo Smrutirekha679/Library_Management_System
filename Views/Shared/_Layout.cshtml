@@ -1,0 +1,111 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewBag.Title - My ASP.NET Application</title>
+    <link type="image/svg" href="~/Images/favicon.png" rel="icon" />
+    @Styles.Render("~/Content/css")
+    @Scripts.Render("~/bundles/modernizr")
+<style>
+    .li-hov a:hover {
+        background-color: forestgreen !important;
+        color: white !important;
+        border-radius: 3px;
+    }
+</style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-dark bg-dark">
+        <div class="container">
+            @Html.ActionLink("Library Management ", "Index", "Home", new { area = "" }, new { @class = "navbar-brand" })
+            <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target=".navbar-collapse"
+                    aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse d-sm-inline-flex justify-content-between">
+                <!-- Left Menu -->
+                <ul class="navbar-nav flex-grow-1">
+                    <li>@Html.ActionLink("Home", "Index", "Home", new { area = "" }, new { @class = "nav-link" })</li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#about">About</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#contact">Contact</a>
+                        </li>
+                </ul>
+
+                <!-- Right Dropdown Menu -->
+                <ul class="navbar-nav">
+                    @if (Session["UserType"]!=null)
+                    {
+                        if (Session["UserType"].ToString() == "Admin")
+                        {
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle" href="#" id="libraryMenu" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                    Menu
+                                </a>
+                                <ul class="dropdown-menu dropdown-menu-end bg-dark text-white p-2" aria-labelledby="libraryMenu">
+                                    <li class="li-hov">@Html.ActionLink("Books", "Book", "Admin", null, new { @class = "dropdown-item text-white mt-2" })</li>
+                                    <li class="li-hov">@Html.ActionLink("Issue Book", "GetStudentDetails", "Admin", null, new { @class = "dropdown-item text-white mt-2" })</li>
+                                    <li class="li-hov">@Html.ActionLink("Return Book", "IssuedList", "Admin", null, new { @class = "dropdown-item text-white mt-2" })</li>
+                                    <li class="li-hov">@Html.ActionLink("Add Book", "Create", "Admin", null, new { @class = "dropdown-item text-white mt-2" })</li>
+                                    <li class="li-hov">@Html.ActionLink("New Student", "AddStudent", "Admin", null, new { @class = "dropdown-item text-white mt-2" })</li>
+                                    <li class="li-hov">@Html.ActionLink("New Staff", "AddStaff", "Admin", null, new { @class = "dropdown-item text-white mt-2" })</li>
+                                    <li class="li-hov">@Html.ActionLink("Staff List", "Staff", "Admin", null, new { @class = "dropdown-item text-white mt-2" })</li>
+                                    <li class="li-hov">@Html.ActionLink("Student List", "Student", "Admin", null, new { @class = "dropdown-item text-white mt-2" })</li>
+                                    <li class="li-hov">@Html.ActionLink("Logout", "Logout", "Login", null, new { @class = "dropdown-item text-white mt-2" })</li>
+                                </ul>
+                            </li>
+                        }
+                        else if (Session["UserType"].ToString() == "Staff")
+                        {
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle" href="#" id="libraryMenu" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                    Menu
+                                </a>
+                                <ul class="dropdown-menu dropdown-menu-end bg-dark text-white p-2" aria-labelledby="libraryMenu">
+                                    <li class="li-hov">@Html.ActionLink("All Books", "AllBook", "Staff", null, new { @class = "dropdown-item text-white mt-2" })</li>
+                                    <li class="li-hov">@Html.ActionLink("Logout", "Logout", "Login", null, new { @class = "dropdown-item text-white mt-2" })</li>
+                                </ul>
+                            </li>
+                        }
+                        else if (Session["UserType"].ToString() == "Student")
+                        {
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle" href="#" id="libraryMenu" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                    Menu
+                                </a>
+                                <ul class="dropdown-menu dropdown-menu-end bg-dark text-white p-2" aria-labelledby="libraryMenu">
+                                    <li class="li-hov">@Html.ActionLink("History", "IssueHistory", "Student", null, new { @class = "dropdown-item text-white mt-2" })</li>
+                                    <li class="li-hov">@Html.ActionLink("All Books", "AllBook", "Student", null, new { @class = "dropdown-item text-white mt-2" })</li>
+                                    <li class="li-hov">@Html.ActionLink("Logout", "Logout", "Login", null, new { @class = "dropdown-item text-white mt-2" })</li>
+                                </ul>
+                            </li>
+                        }
+                    }
+                    else
+                    {
+                        < li > @Html.ActionLink("Login", "Login", "Login", new { area = "" }, new { @class = "nav-link" }) </ li >
+                    }
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Bootstrap JS Bundle -->
+    <div class="container body-content">
+        @RenderBody()
+        <hr />
+        <footer>
+            <p>&copy; @DateTime.Now.Year - Library Management</p>
+        </footer>
+    </div>
+
+    @Scripts.Render("~/bundles/jquery")
+    @Scripts.Render("~/bundles/bootstrap")
+    @RenderSection("scripts", required: false)
+    <script src="~/Scripts/bootstrap.bundle.min.js"></script>
+</body>
+</html>

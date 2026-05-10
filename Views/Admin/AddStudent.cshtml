@@ -1,0 +1,141 @@
+﻿@model Library_Management_System.Models.Student
+
+@{
+    ViewBag.Title = "Add Student";
+}
+
+<!-- Background Color -->
+    <div class="container d-flex justify-content-center align-items-center">
+
+        <div class="card shadow-lg p-4"
+             style="width: 500px;
+                    border-radius:15px;
+                    background-color:gainsboro;">
+
+
+            <!-- Heading -->
+            <h2 class="text-center text-primary mb-4">
+                🎓 Add Student
+            </h2>
+
+            @using (Html.BeginForm())
+            {
+                @Html.AntiForgeryToken()
+
+                @Html.ValidationSummary(true, "", new { @class = "alert alert-danger" })
+
+                <!-- Department -->
+                <div class="mb-3">
+                    @Html.LabelFor(m => m.Dept, new { @class = "form-label fw-bold" })
+
+                    @Html.DropDownListFor(m => m.Dept,
+                    new List<SelectListItem>
+                    {
+                        new SelectListItem { Text = "BCA", Value = "BCA" },
+                        new SelectListItem { Text = "CS", Value = "CS" },
+                        new SelectListItem { Text = "Botany", Value = "Botany" },
+                        new SelectListItem { Text = "Zoology", Value = "Zoology" },
+                        new SelectListItem { Text = "History", Value = "History" }
+                    },
+                    "--Select Department--",
+                    new { @class = "form-control" })
+
+                    @Html.ValidationMessageFor(m => m.Dept, "", new { @class = "text-danger" })
+                </div>
+
+                <!-- Student Name -->
+                <div class="mb-3">
+                    @Html.LabelFor(m => m.Stu_Name, new { @class = "form-label fw-bold" })
+
+                    @Html.TextBoxFor(m => m.Stu_Name,
+                    new
+                    {
+                        @class = "form-control",
+                        placeholder = "Enter Student Name"
+                    })
+
+                    @Html.ValidationMessageFor(m => m.Stu_Name, "", new { @class = "text-danger" })
+                </div>
+
+                <!-- Roll Number -->
+                <div class="mb-3">
+                    @Html.LabelFor(m => m.Roll_No, new { @class = "form-label fw-bold" })
+
+                    @Html.TextBoxFor(m => m.Roll_No,
+                    new
+                    {
+                        @class = "form-control",
+                        placeholder = "Enter Roll Number"
+                    })
+
+                    @Html.ValidationMessageFor(m => m.Roll_No, "", new { @class = "text-danger" })
+                </div>
+                <div class="mb-3">
+                    @Html.LabelFor(m => m.Email, new { @class = "form-label fw-bold" })
+
+                    @Html.TextBoxFor(m => m.Email,
+                    new
+                    {
+                        @class = "form-control",
+                        placeholder = "Enter Email id"
+                    })
+
+                    @Html.ValidationMessageFor(m => m.Roll_No, "", new { @class = "text-danger" })
+                </div>
+
+                <!-- Admission Year -->
+                <div class="mb-3">
+                    @Html.LabelFor(m => m.AdmissionYear, new { @class = "form-label fw-bold" })
+
+                    @Html.TextBoxFor(m => m.AdmissionYear,
+                    new
+                    {
+                        @class = "form-control",
+                        type = "number",
+                        placeholder = "Enter Admission Year"
+                    })
+
+                    @Html.ValidationMessageFor(m => m.AdmissionYear, "", new { @class = "text-danger" })
+                </div>
+
+                <!-- Semester -->
+                <div class="mb-4">
+                    <label class="form-label fw-bold">Semester</label>
+
+                    @Html.DropDownList("Semester",
+                    new List<SelectListItem>
+                    {
+                        new SelectListItem { Text = "1st Sem", Value = "1st Sem" },
+                        new SelectListItem { Text = "2nd Sem", Value = "2nd Sem" },
+                        new SelectListItem { Text = "3rd Sem", Value = "3rd Sem" },
+                        new SelectListItem { Text = "4th Sem", Value = "4th Sem" },
+                        new SelectListItem { Text = "5th Sem", Value = "5th Sem" },
+                        new SelectListItem { Text = "6th Sem", Value = "6th Sem" }
+                    },
+                    "--Select Semester--",
+                    new { @class = "form-control" })
+                </div>
+
+                <!-- Buttons -->
+                <div class="d-flex justify-content-between">
+
+                    @Html.ActionLink("⬅ Back", "Student", null,
+                    new { @class = "btn btn-secondary px-4" })
+
+                    <input type="submit"
+                           value="Save Student"
+                           class="btn btn-success px-4" />
+                </div>
+            }
+            <div class="text-danger text-center mt-2">
+                @ViewBag.Error
+            </div>
+            <div class="text-success text-center mt-2">
+                @ViewBag.Success
+            </div>
+
+        </div>
+
+        </div>
+
+</div>

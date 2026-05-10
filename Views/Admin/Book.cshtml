@@ -1,0 +1,77 @@
+﻿@model IEnumerable<Library_Management_System.Models.Books>
+
+@{
+    ViewBag.Title = "Book";
+}
+
+<!-- ✅ Bootstrap CSS -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<div class="container mt-5">
+
+    <!-- Title -->
+    <h2 class="text-center text-primary mb-4">📚 Book List</h2>
+
+    <!-- Add Button -->
+    <div class="text-end mb-3">
+        @Html.ActionLink("➕ Add Book", "Create", null, new { @class = "btn btn-success px-4" })
+    </div>
+
+    <!-- Card -->
+    <div class="card shadow-lg rounded-4">
+        <div class="card-body">
+
+            <!-- Table -->
+            <table class="table table-hover table-bordered text-center align-middle mb-0">
+
+                <!-- Header -->
+                <thead class="table-dark">
+                    <tr>
+                        
+                        <th>@Html.DisplayNameFor(model => model.Dept)</th>
+                        <th>@Html.DisplayNameFor(model => model.BookName)</th>
+                        <th>@Html.DisplayNameFor(model => model.Author)</th>
+                        <th>@Html.DisplayNameFor(model => model.PublishYear)</th>
+                        <th>@Html.DisplayNameFor(model => model.Quantity)</th>
+                        <th>@Html.DisplayNameFor(model => model.Price)</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <!-- Body -->
+                <tbody>
+                    @if (Model.Count() > 0)
+                    {
+                        foreach (var item in Model)
+                        {
+                            <tr>
+                                <td>@Html.DisplayFor(modelItem => item.Dept)</td>
+                                <td>@Html.DisplayFor(modelItem => item.BookName)</td>
+                                <td>@Html.DisplayFor(modelItem => item.Author)</td>
+                                <td>@Html.DisplayFor(modelItem => item.PublishYear)</td>
+                                <td>@Html.DisplayFor(modelItem => item.Quantity)</td>
+                                <td>₹ @Html.DisplayFor(modelItem => item.Price)</td>
+
+                                <td>
+                                    @Html.ActionLink(" ✏️ Edit", "Edit", new { id = item.BookId }, new { @class = "btn btn-primary btn-sm me-1" })
+                                    @Html.ActionLink(" 🗑️ Details", "Details", new { id = item.BookId }, new { @class = "btn btn-info btn-sm text-white me-1" })
+                                    @Html.ActionLink("Delete", "Delete", new { id = item.BookId }, new { @class = "btn btn-danger btn-sm" })
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="8" class="text-muted">No books available. Please add some!</td>
+                        </tr>
+                    }
+
+                </tbody>
+
+            </table>
+
+        </div>
+    </div>
+
+</div>

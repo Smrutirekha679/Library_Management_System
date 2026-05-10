@@ -1,0 +1,79 @@
+﻿@model Library_Management_System.Models.Staff
+
+@{
+    ViewBag.Title = "Add Staff";
+}
+<style>
+    .ht{
+        width:100px;
+    }
+</style>
+
+<div class="container mt-4 justify-content-center align-items-center w-ht">
+    <div class="card shadow-lg p-2 justify-content-evenly align-items-center gap-3 ">
+        <h2 class="text-center text-primary mb-4">Add Staff</h2>
+
+        @using (Html.BeginForm())
+        {
+            @Html.AntiForgeryToken()
+
+            @Html.ValidationSummary(true, "", new { @class = "alert alert-danger" })
+
+            <div class="row mb-3">
+                @Html.LabelFor(model => model.Dept, new { @class = "col-md-3 col-form-label fw-bold" })
+                <div class="col-md-9">
+                    @Html.DropDownListFor(model => model.Dept,
+                        new SelectList(new[] { "CS", "BCA", "Chemistry", "Physics", "Mathematics", "Zoology", "Botany" }),
+                        "Select Department",
+                        new { @class = "form-select" })
+                </div>
+            </div>
+
+            <div class="row mb-3">
+                @Html.LabelFor(model => model.StaffName, new { @class = "col-md-3 col-form-label fw-bold text-nowrap " })
+                <div class="col-md-9">
+                    @Html.TextBoxFor(model => model.StaffName, new { @class = "form-control", placeholder = "Enter Staff Name" })
+                </div>
+            </div>
+
+            <div class="row mb-3">
+                @Html.LabelFor(model => model.Address, new { @class = "col-md-3 col-form-label fw-bold text-nowrap " })
+                <div class="col-md-9">
+                    @Html.TextBoxFor(model => model.Address, new { @class = "form-control", placeholder = "Enter Address" })
+                </div>
+            </div>
+
+            <div class="row mb-3">
+                @Html.LabelFor(model => model.Contact, new { @class = "col-md-3 col-form-label fw-bold" })
+                <div class="col-md-9">
+                    @Html.TextBoxFor(model => model.Contact, new { @class = "form-control", placeholder = "Enter Contact Number" })
+                </div>
+            </div>
+
+            <div class="row mb-3">
+                @Html.LabelFor(model => model.Email, new { @class = "col-md-3 col-form-label fw-bold" })
+                <div class="col-md-9">
+                    @Html.TextBoxFor(model => model.Email, new { @class = "form-control", placeholder = "Enter Email" })
+                </div>
+            </div>
+
+            <div class="row mb-3">
+                @Html.LabelFor(model => model.Password, new { @class = "col-md-3 col-form-label fw-bold text-nowrap" })
+                <div class="col-md-9">
+                    @Html.PasswordFor(model => model.Password, new { @class = "form-control", placeholder = "Enter Password" })
+                </div>
+            </div>
+
+            <div class="text-center mt-4">
+                <input type="submit" value="Add Staff" class="btn btn-success px-4 me-2" />
+                @Html.ActionLink("Back", "Staff", null, new { @class = "btn btn-secondary px-4" })
+            </div>
+            <div class="text-danger text-center mt-2">
+                @ViewBag.Error
+            </div>
+            <div class="text-success text-center mt-2">
+                @ViewBag.Success
+            </div>
+        }
+    </div>
+</div>

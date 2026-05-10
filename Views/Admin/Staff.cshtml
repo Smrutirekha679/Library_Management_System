@@ -1,0 +1,47 @@
+﻿@model IEnumerable<Library_Management_System.Models.Staff>
+
+@{
+    ViewBag.Title = "Staff";
+}
+
+<h2 class="text-center text-primary">Staff List</h2>
+
+<p>
+    @Html.ActionLink("➕ Add Staff", "AddStaff", null, new { @class = "btn btn-success" })
+</p>
+
+<table class="table table-bordered table-hover table-striped">
+    <thead class="bg-dark text-white">
+        <tr>
+            <th>Dept</th>
+            <th>Name</th>
+            <th>Address</th>
+            <th>Contact</th>
+            <th>Email</th>
+            
+            <th>Action</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Dept</td>
+                <td>@item.StaffName</td>
+                <td>@item.Address</td>
+                <td>@item.Contact</td>
+                <td>@item.Email</td>  
+               
+
+                <td>
+                    @Html.ActionLink("Edit", "StaffEdit", new { id = item.StaffId }, new { @class = "btn btn-warning btn-sm" }) |
+                    @Html.ActionLink("Delete", "StaffDelete", new { id = item.StaffId }, new { @class = "btn btn-danger btn-sm" }) |
+                    @Html.ActionLink("Details", "StaffDetails", new { id = item.StaffId }, new { @class = "btn btn-secondary btn-sm" })
+
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+

@@ -1,0 +1,55 @@
+﻿@{
+    ViewBag.Title = "GetStudentDetails";
+}
+<style>
+    .vh-75 {
+        height: 75vh;
+    }
+    
+</style>
+
+@using (Html.BeginForm("GetStudentDetails", "Admin", FormMethod.Post, new { @class = "d-flex justify-content-center align-items-center vh-75" }))
+{
+    @Html.AntiForgeryToken()
+
+    <div class="w-50 mt-3">
+        <div class="card shadow-lg bg-secondary bg-opacity-25">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0 text-center">Student Details</h4>
+            </div>
+            <div class="card-body">
+                @Html.ValidationSummary(true, "", new { @class = "text-danger mb-3" })
+
+                <div class="form-group row mb-5 mt-3">
+                    <label class="col-md-4 col-form-label fw-bold text-nowrap">Select Department</label>
+                    <div class="col-md-6">
+                        @Html.DropDownList("dept", new List<SelectListItem>
+                        {
+                            new SelectListItem { Text = "BCA", Value = "BCA" },
+                            new SelectListItem { Text = "CS", Value = "CS" },
+                            new SelectListItem { Text = "Botany", Value = "Botany" },
+                            new SelectListItem { Text = "Zoology", Value = "Zoology" },
+                            new SelectListItem { Text = "History", Value = "History" }
+                        }, "--Select Department--", new { @class = "form-select" })
+                    </div>
+                </div>
+
+                <div class="form-group row mb-5">
+                    <label class="col-md-4 col-form-label fw-bold">Roll No</label>
+                    <div class="col-md-6">
+                        @Html.TextBox("roll", null, new { @class = "form-control", placeholder = "Enter Roll Number" })
+                    </div>
+                </div>
+
+                <div class="form-group row">
+                    <div class="col-md-10 offset-md-4">
+                        <button type="submit" class="btn btn-success px-4">
+                            <i class="bi bi-search"></i> Check Student
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+

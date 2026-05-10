@@ -1,0 +1,103 @@
+﻿@model Library_Management_System.Models.IssueBook
+@{
+    ViewBag.Title = "Issue Book";
+}
+
+<div class="container d-flex justify-content-center align-items-center" style="min-height: 100vh;">
+    <div class="card shadow-lg bg-primary bg-opacity-25 p-4" style="width: 100%; max-width: 700px; border-radius: 15px;">
+
+        <h3 class="text-center mb-4 text-primary">📚 Issue Book</h3>
+
+        @using (Html.BeginForm())
+        {
+            @Html.AntiForgeryToken()
+
+            @Html.ValidationSummary(true, "", new { @class = "text-danger text-center" })
+
+            <!-- Dept -->
+            <div class="row mb-3 align-items-center">
+                @Html.LabelFor(m => m.Dept, new { @class = "col-md-4 col-form-label fw-bold text-end" })
+                <div class="col-md-6">
+                    @Html.TextBoxFor(m => m.Dept, new { @class = "form-control text-center", @readonly = "readonly" })
+                </div>
+            </div>
+
+            <!-- Roll No -->
+            <div class="row mb-3 align-items-center">
+                @Html.LabelFor(m => m.Roll_No, new { @class = "col-md-4 col-form-label fw-bold text-end" })
+                <div class="col-md-6">
+                    @Html.TextBoxFor(m => m.Roll_No, new { @class = "form-control text-center", @readonly = "readonly" })
+                </div>
+            </div>
+
+            <!-- Student Name -->
+            <div class="row mb-3 align-items-center">
+                @Html.LabelFor(m => m.Stu_Name, new { @class = "col-md-4 col-form-label fw-bold text-end" })
+                <div class="col-md-6">
+                    @Html.TextBoxFor(m => m.Stu_Name, new { @class = "form-control text-center", @readonly = "readonly" })
+                </div>
+            </div>
+
+            <!-- Semester -->
+            <div class="row mb-3 align-items-center">
+                @Html.LabelFor(m => m.Semester, new { @class = "col-md-4 col-form-label fw-bold text-end" })
+                <div class="col-md-6">
+                    @Html.TextBoxFor(m => m.Semester, new { @class = "form-control text-center", @readonly = "readonly" })
+                </div>
+            </div>
+
+            <!-- Book Dropdown -->
+            <div class="row mb-3 align-items-center">
+                @Html.LabelFor(m => m.BookId, "Book", new { @class = "col-md-4 col-form-label fw-bold text-end" })
+                <div class="col-md-6">
+                    @Html.DropDownListFor(m => m.BookId,
+                        ViewBag.Books as IEnumerable<SelectListItem>,
+                        "-- Select Book --",
+                        new { @class = "form-select text-center" })
+                </div>
+            </div>
+
+            <!-- Issue Date -->
+            <div class="row mb-3 align-items-center">
+                @Html.LabelFor(m => m.IssueDate, new { @class = "col-md-4 col-form-label fw-bold text-end" })
+                <div class="col-md-6">
+                    @Html.TextBoxFor(m => m.IssueDate, new { @class = "form-control text-center", type = "date", id = "IssueDate" })
+                </div>
+            </div>
+
+            <!-- Due Date -->
+            <div class="row mb-3 align-items-center">
+                @Html.LabelFor(m => m.DueDate, new { @class = "col-md-4 col-form-label fw-bold text-end" })
+                <div class="col-md-6">
+                    @Html.TextBoxFor(m => m.DueDate, new { @class = "form-control text-center", type = "date", @readonly = "readonly", id = "DueDate" })
+                    <small class="text-muted fw-bold"> Due Date is 14 days after Issue Date</small>
+                </div>
+            </div>
+
+            <!-- Submit Button -->
+            <div class="row mt-4">
+                <div class="col-md-12 text-center">
+                    <button type="submit" class="btn btn-primary px-5 py-2 rounded-pill">
+                        Issue Book
+                    </button>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+<!-- Due Date Script -->
+<script>
+    document.getElementById("IssueDate").addEventListener("change", function () {
+        let issueDate = new Date(this.value);
+        if (!isNaN(issueDate)) {
+            issueDate.setDate(issueDate.getDate() + 14);
+
+            let yyyy = issueDate.getFullYear();
+            let mm = String(issueDate.getMonth() + 1).padStart(2, '0');
+            let dd = String(issueDate.getDate()).padStart(2, '0');
+
+            document.getElementById("DueDate").value = `${yyyy}-${mm}-${dd}`;
+        }
+    });
+</script>

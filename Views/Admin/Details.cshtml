@@ -1,0 +1,72 @@
+﻿@model Library_Management_System.Models.Books
+
+@{
+    ViewBag.Title = "Details";
+}
+
+<!-- Bootstrap -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-7">
+
+            <div class="card shadow-lg p-4 rounded-4">
+                <h2 class="text-center text-primary mb-4">Book Details</h2>
+
+                <dl class="row">
+                    <dt class="col-md-4 fw-bold text-nowrap">
+                        @Html.DisplayNameFor(model => model.Dept)
+                    </dt>
+                    <dd class="col-md-8">
+                        @Html.DisplayFor(model => model.Dept)
+                    </dd>
+
+                    <dt class="col-md-4 fw-bold text-nowrap">
+                        @Html.DisplayNameFor(model => model.BookName)
+                    </dt>
+                    <dd class="col-md-8">
+                        @Html.DisplayFor(model => model.BookName)
+                    </dd>
+
+                    <dt class="col-md-4 fw-bold text-nowrap">
+                        @Html.DisplayNameFor(model => model.Author)
+                    </dt>
+                    <dd class="col-md-8">
+                        @Html.DisplayFor(model => model.Author)
+                    </dd>
+
+                    <dt class="col-md-4 fw-bold text-nowrap">
+                        @Html.DisplayNameFor(model => model.PublishYear)
+                    </dt>
+                    <dd class="col-md-8">
+                        @Html.DisplayFor(model => model.PublishYear)
+                    </dd>
+
+                    <dt class="col-md-4 fw-bold text-nowrap">
+                        @Html.DisplayNameFor(model => model.Quantity)
+                    </dt>
+                    <dd class="col-md-8">
+                        @Html.DisplayFor(model => model.Quantity)
+                    </dd>
+
+                    <dt class="col-md-4 fw-bold text-nowrap">
+                        @Html.DisplayNameFor(model => model.Price)
+                    </dt>
+                    <dd class="col-md-8">
+                        ₹ @Html.DisplayFor(model => model.Price)
+                    </dd>
+
+                </dl>
+
+                <!-- Buttons -->
+                <div class="text-center mt-4">
+                    @Html.ActionLink("Edit", "Edit", new { id = Model.BookId }, new { @class = "btn btn-primary px-4 me-2" })
+                    @Html.ActionLink("Back", "Book", null, new { @class = "btn btn-secondary px-4" })
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</div>
